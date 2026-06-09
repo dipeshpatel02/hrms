@@ -1,0 +1,15 @@
+D:\project\hrms\hrms-backend\HRMS.Application\bin\Debug\net8.0\HRMS.Application.deps.json
+D:\project\hrms\hrms-backend\HRMS.Application\bin\Debug\net8.0\HRMS.Application.dll
+D:\project\hrms\hrms-backend\HRMS.Application\bin\Debug\net8.0\HRMS.Application.pdb
+D:\project\hrms\hrms-backend\HRMS.Application\bin\Debug\net8.0\HRMS.Domain.dll
+D:\project\hrms\hrms-backend\HRMS.Application\bin\Debug\net8.0\HRMS.Domain.pdb
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\HRMS.Application.csproj.AssemblyReference.cache
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\HRMS.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\HRMS.Application.AssemblyInfoInputs.cache
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\HRMS.Application.AssemblyInfo.cs
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\HRMS.Application.csproj.CoreCompileInputs.cache
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\HRMS.App.83A5D7FA.Up2Date
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\HRMS.Application.dll
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\refint\HRMS.Application.dll
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\HRMS.Application.pdb
+D:\project\hrms\hrms-backend\HRMS.Application\obj\Debug\net8.0\ref\HRMS.Application.dll
