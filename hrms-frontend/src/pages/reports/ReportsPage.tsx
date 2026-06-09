@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import type { Department } from '../../types';
 import { downloadBlob } from '../../utils/helpers';
 import api from '../../api/axios';
-import { FileText, FileSpreadsheet, Loader2, Users, Building2, Clock, BarChart2 } from 'lucide-react';
+import { FileSpreadsheet, Loader2, Users, Building2, Clock, BarChart2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 interface ReportCard {
@@ -13,7 +13,7 @@ interface ReportCard {
   description: string;
   icon: any;
   color: string;
-  onPdf?: () => Promise<void>;
+  excelKey?: string;
   onExcel?: () => Promise<void>;
 }
 
@@ -42,7 +42,7 @@ export default function ReportsPage() {
       description: 'Full list of employees with contact, department, salary, and status info.',
       icon: Users,
       color: 'bg-blue-500',
-      onPdf: () => dl('emp-pdf', '/reports/employees/pdf', p, 'employees.pdf'),
+      excelKey: 'emp-xls',
       onExcel: () => dl('emp-xls', '/reports/employees/excel', p, 'employees.xlsx'),
     },
     {
@@ -50,6 +50,7 @@ export default function ReportsPage() {
       description: 'Department headcount, average salary, and manager information.',
       icon: Building2,
       color: 'bg-violet-500',
+      excelKey: 'dept-xls',
       onExcel: () => dl('dept-xls', '/reports/departments/excel', {}, 'departments.xlsx'),
     },
     {
@@ -57,14 +58,14 @@ export default function ReportsPage() {
       description: 'Daily attendance records with check-in/out times and working hours.',
       icon: Clock,
       color: 'bg-green-500',
-      onPdf: () => dl('att-pdf', '/reports/attendance/pdf', p, 'attendance.pdf'),
+      excelKey: 'att-xls',
       onExcel: () => dl('att-xls', '/reports/attendance/excel', p, 'attendance.xlsx'),
     },
   ];
 
   return (
     <div className="p-6 space-y-6">
-      <Header title="Reports" subtitle="Generate and download PDF & Excel reports" />
+      <Header title="Reports" subtitle="Generate and download Excel reports" />
 
       {/* Filters */}
       <div className="card">
@@ -110,23 +111,13 @@ export default function ReportsPage() {
             </div>
 
             <div className="flex gap-3 pt-3 border-t border-gray-100">
-              {r.onPdf && (
-                <button
-                  onClick={r.onPdf}
-                  disabled={!!loading}
-                  className="flex-1 btn-secondary text-sm justify-center"
-                >
-                  {loading?.includes('pdf') ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} className="text-red-500" />}
-                  PDF
-                </button>
-              )}
               {r.onExcel && (
                 <button
                   onClick={r.onExcel}
                   disabled={!!loading}
                   className="flex-1 btn-secondary text-sm justify-center"
                 >
-                  {loading?.includes('xls') ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} className="text-green-600" />}
+                  {loading === r.excelKey ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} className="text-green-600" />}
                   Excel
                 </button>
               )}
